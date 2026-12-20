@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>APM Estimator & Ad Mockup Studio — APM Digital</title>
+  <meta name="description" content="Hitung estimasi harga aplikasi (Web, PWA, APK, Native) dalam 3 menit, lihat iklan mockup bergerak 5 scene, unduh penawaran, dan closing lewat WhatsApp.">
+  <meta name="theme-color" content="#2B1F6B">
+  <meta property="og:title" content="APM Estimator & Ad Mockup Studio">
+  <meta property="og:description" content="Simulasikan biaya aplikasi & lihat iklannya hidup. By APM Digital / Kingprofit Digital.">
+  <meta property="og:image" content="./assets/img/devices.webp">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./css/app.css?v=1.0.0">
+  <script>
+    /* Mode Lite diputuskan sebelum render agar tidak ada kedip */
+    (function () { try {
+      var m = localStorage.getItem('apm_visual') || 'auto', c = navigator.connection || {};
+      var lemah = (navigator.deviceMemory && navigator.deviceMemory <= 2) || c.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (m === 'lite' || (m === 'auto' && lemah)) document.documentElement.classList.add('lite');
+    } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <div id="bilah"></div>
+  <div id="latar" aria-hidden="true">
+    <div class="parallax" data-kedalaman="12">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    </div>
+    <div class="parallax" data-kedalaman="26">
+      <svg class="bola s1" viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="88" stroke-width="1.2"/><ellipse cx="100" cy="100" rx="88" ry="34"/><ellipse cx="100" cy="100" rx="88" ry="62" stroke-width=".8"/><ellipse cx="100" cy="100" rx="34" ry="88"/><ellipse cx="100" cy="100" rx="62" ry="88" stroke-width=".8"/><path d="M12 100h176M100 12v176" stroke-width=".7"/><path d="M38 40l124 120M162 40L38 160" stroke-width=".5"/></svg>
+      <svg class="bola s2" viewBox="0 0 200 200" fill="none" stroke="currentColor"><polygon points="100,16 178,60 178,140 100,184 22,140 22,60" stroke-width="1.4"/><polygon points="100,44 154,74 154,126 100,156 46,126 46,74"/><path d="M100 16v168M22 60l156 80M178 60L22 140M100 44l54 82M100 44l-54 82M46 74h108" stroke-width=".8"/></svg>
+    </div>
+    <div class="suar k"></div><div class="suar n"></div>
+    <canvas id="partikel"></canvas>
+  </div>
+  <div id="app" role="main"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px;color:#fff">Aktifkan JavaScript untuk memakai APM Studio.</p></noscript>
+
+  <script src="./js/config.js?v=1.0.0"></script>
+  <script src="./js/ikon.js?v=1.0.0" defer></script>
+  <script src="./js/logika-harga.js?v=1.0.0" defer></script>
+  <script src="./js/core.js?v=1.0.0" defer></script>
+  <script src="./js/halaman-publik.js?v=1.0.0" defer></script>
+  <script src="./js/halaman-klien.js?v=1.0.0" defer></script>
+  <script src="./js/studio.js?v=1.0.0" defer></script>
+  <script src="./js/halaman-admin.js?v=1.0.0" defer></script>
+</body>
+</html>
